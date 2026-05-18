@@ -33,8 +33,12 @@ export const Requests = () => {
   const handleAccept = async (requestId) => {
     try {
       await requestAPI.acceptRequest(requestId);
-      toast.success('Request accepted!');
-      fetchRequests();
+      toast.success('Request accepted! You can now message them.');
+      await fetchRequests();
+      // Refresh chat conversations in background
+      setTimeout(() => {
+        window.dispatchEvent(new CustomEvent('conversationsUpdated'));
+      }, 500);
     } catch (error) {
       toast.error('Failed to accept request');
     }

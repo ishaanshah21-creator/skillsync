@@ -5,7 +5,7 @@ export const getAllUsers = async (req, res) => {
   try {
     const { skill, department, page = 1, limit = 10 } = req.query;
 
-    let query = {};
+    let query = { _id: { $ne: req.user._id } }; // Exclude current user
 
     // Filter by skill
     if (skill) {
@@ -41,7 +41,7 @@ export const getAllUsers = async (req, res) => {
 // Get user by ID
 export const getUserById = async (req, res) => {
   try {
-    const user = await User.findById(req.params.id).select('-password').populate('connections', 'name email profilePicture');
+    const user = await User.findById(req.params.id).select('-password').populate('connections', '_id name email profilePicture');
 
     if (!user) {
       return res.status(404).json({ success: false, message: 'User not found' });

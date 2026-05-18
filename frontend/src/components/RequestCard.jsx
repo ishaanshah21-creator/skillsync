@@ -1,8 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import styles from './RequestCard.module.css';
 
 export const RequestCard = ({ request, onAccept, onReject, type = 'received' }) => {
+  const navigate = useNavigate();
   const user = type === 'received' ? request.sender : request.receiver;
 
   return (
@@ -34,16 +36,23 @@ export const RequestCard = ({ request, onAccept, onReject, type = 'received' }) 
         )}
       </div>
 
-      {type === 'received' && request.status === 'pending' && (
-        <div className={styles.actions}>
-          <button className={`${styles.btn} ${styles.accept}`} onClick={() => onAccept(request._id)}>
-            ✓ Accept
+      <div className={styles.actions}>
+        {type === 'received' && request.status === 'pending' && (
+          <>
+            <button className={`${styles.btn} ${styles.accept}`} onClick={() => onAccept(request._id)}>
+              ✓ Accept
+            </button>
+            <button className={`${styles.btn} ${styles.reject}`} onClick={() => onReject(request._id)}>
+              ✕ Reject
+            </button>
+          </>
+        )}
+        {request.status === 'accepted' && (
+          <button className={`${styles.btn} ${styles.messageBtn}`} onClick={() => navigate(`/chat?user=${user._id}`)}>
+            💬 Message
           </button>
-          <button className={`${styles.btn} ${styles.reject}`} onClick={() => onReject(request._id)}>
-            ✕ Reject
-          </button>
-        </div>
-      )}
+        )}
+      </div>
     </motion.div>
   );
 };

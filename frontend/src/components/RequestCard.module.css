@@ -149,6 +149,16 @@
   transform: translateY(-2px);
 }
 
+.messageBtn {
+  background: #3b82f6;
+  color: white;
+}
+
+.messageBtn:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+}
+
 @media (max-width: 768px) {
   .card {
     padding: 1rem;

@@ -44,6 +44,10 @@ export const Dashboard = () => {
       });
       toast.success('Connection request sent!');
       fetchDashboardData();
+      // Refresh chat conversations in background
+      setTimeout(() => {
+        window.dispatchEvent(new CustomEvent('conversationsUpdated'));
+      }, 500);
     } catch (error) {
       toast.error('Failed to send request');
     }

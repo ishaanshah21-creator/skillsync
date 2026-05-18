@@ -24,6 +24,7 @@ export const sendMessage = async (req, res) => {
 
     await message.save();
     await message.populate('sender', 'name profilePicture');
+    await message.populate('receiver', 'name profilePicture');
 
     res.status(201).json({
       success: true,

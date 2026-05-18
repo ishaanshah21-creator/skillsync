@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { userAPI } from '../utils/api';
+import { userAPI, requestAPI } from '../utils/api';
 import { Sidebar } from '../components/Sidebar';
 import { UserCard } from '../components/UserCard';
 import { Loader } from '../components/Loader';
@@ -47,10 +47,13 @@ export const Search = () => {
 
   const handleConnect = async (userId) => {
     try {
-      const response = await userAPI.getSuggestedUsers();
-      const connectedId = response.data.data.find((u) => u._id === userId)?._id;
+      await requestAPI.sendRequest({
+        receiverId: userId,
+        skillRequested: 'General Collaboration',
+        message: 'Hi! I would like to connect and collaborate with you.',
+      });
       setConnectedUsers([...connectedUsers, userId]);
-      toast.success('Connection request sent!');
+      toast.success('Connection request sent! They can accept and message you back.');
     } catch (error) {
       toast.error('Failed to send request');
     }
